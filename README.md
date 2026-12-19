@@ -27,6 +27,7 @@ uvicorn app.main:app --reload
 Open `http://127.0.0.1:8000/` for the starter welcome response. Interactive
 API documentation is available at `http://127.0.0.1:8000/docs`, and the health
 check is available at `http://127.0.0.1:8000/health`.
+`GET /version` returns the API version as `{"version": "1.0"}`.
 
 The `app` package contains the application code, `tests` contains automated
 tests, and `docs` contains the evolving project documentation. Students should
@@ -42,7 +43,7 @@ base, and FastAPI database dependency. Students define their own ORM models,
 relationships, constraints, and data operations as the project develops.
 
 The starter provides the Python environment, dependencies, application
-startup, database session setup, one endpoint, basic tests, CI, and Codex
+startup, database session setup, starter endpoints, basic tests, CI, and Codex
 instructions. Students are responsible for designing the schema, creating
 SQLAlchemy ORM models and Pydantic schemas, building API endpoints and
 application layers, expanding the test suite, extending CI validation, and
