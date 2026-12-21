@@ -52,3 +52,14 @@ For each substantial AI-assisted change, record:
 - **Limitations and follow-up:** Students must create and explain their own ORM
   entities, relationships, constraints, validation schemas, and persistence
   behavior. The starter does not yet provide schema migrations.
+
+## 2026-12-18 — API version endpoint
+
+- **Goal and context.** Add `GET /version` with the response
+  `{"version": "1.0"}` while preserving the `/health` contract.
+- **AI assistance and design.** Codex added a Pydantic response schema, a route,
+  and a test for the status code and JSON body. The route reads the version
+  from FastAPI's configuration, which also supplies the OpenAPI version.
+- **Verification.** The full pytest suite passed all five tests using in-memory
+  SQLite, including the existing health test. Starlette emitted its existing
+  `TestClient` deprecation warning.

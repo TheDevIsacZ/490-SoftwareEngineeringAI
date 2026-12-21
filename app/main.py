@@ -2,8 +2,10 @@
 
 from fastapi import FastAPI
 
+from app.schemas.version import VersionResponse
 
-app = FastAPI(title="COMP 490 Software Engineering Project")
+
+app = FastAPI(title="COMP 490 Software Engineering Project", version="1.0")
 
 
 @app.get("/")
@@ -20,3 +22,9 @@ def root() -> dict[str, str]:
 def health_check() -> dict[str, str]:
     """Return the basic application health status."""
     return {"status": "ok"}
+
+
+@app.get("/version")
+def get_version() -> VersionResponse:
+    """Return the application API version."""
+    return VersionResponse(version=app.version)
